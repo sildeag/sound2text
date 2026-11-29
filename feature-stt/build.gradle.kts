@@ -16,6 +16,10 @@ kotlin {
    implementation(project(":ui-common"))
    implementation(project(":di"))
   }
+  commonTest.dependencies {
+   implementation(libs.coroutines.test)
+   implementation(libs.bundles.testJvm)
+  }
 
   androidMain {
   }

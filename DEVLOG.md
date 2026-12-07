@@ -1,6 +1,12 @@
 # Developer Log: `sound2text`
 
 ## Milestone: Architectural Modernization, Plugin Decoupling & Gradle 10 Readiness
+**Date:** 2026-12-07
+
+./gradlew :appcommon:run
+Requires small English Vosk models to be placed in :appcommon/models folder.
+
+## Milestone: Architectural Modernization, Plugin Decoupling & Gradle 10 Readiness
 **Date:** 2026-11-17
 
 ---

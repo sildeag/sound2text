@@ -36,15 +36,15 @@ class AndroidPdfRenderer(private val bytes: ByteArray) : CoreRenderer {
     }
 }
 /*
-package com.sildeag.sound2text.pdfandroid
+package com.sildeag.wac2wav.pdfandroid
 
 import android.graphics.Bitmap
 import android.os.Build
 import android.graphics.pdf.PdfRenderer as AndroidPdfRendererApi
-import com.sildeag.sound2text.core.pdf.api.PdfRenderer
+import com.sildeag.wac2wav.core.pdf.api.PdfRenderer
 import android.os.ParcelFileDescriptor
 import androidx.annotation.RequiresApi
-import com.sildeag.sound2text.core.pdf.model.PdfPage
+import com.sildeag.wac2wav.core.pdf.model.PdfPage
 
 import java.io.ByteArrayOutputStream
 class AndroidPdfRenderer : PdfRenderer {

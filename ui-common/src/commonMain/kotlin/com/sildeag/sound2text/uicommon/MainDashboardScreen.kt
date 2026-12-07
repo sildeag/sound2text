@@ -1,40 +1,90 @@
 package com.sildeag.sound2text.uicommon
 
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Widgets
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.sildeag.sound2text.di.FeatureRegistry
+
 @Composable
-fun MainDashboardScreen(featureRegistry: FeatureRegistry) {
-    var selectedTab by remember { mutableStateOf(0) }
+fun MainDashboardScreen(
+    featureRegistry: FeatureRegistry,
+    modifier: Modifier = Modifier
+) {
     val features = featureRegistry.processors
-    println("=== KOIN DEBUG: Found ${features} featureRegistry.processors ===")
-    features.forEach { println(" -> processor: ${it::class.java.name}, features: ${it.title}") }
+    var selectedTab by rememberSaveable { mutableIntStateOf(0) }
+
+    val safeIndex = if (features.isEmpty()) {
+        0
+    } else {
+        selectedTab.coerceIn(0, features.lastIndex)
+    }
+
+    LaunchedEffect(features) {
+        if (selectedTab != safeIndex) {
+            selectedTab = safeIndex
+        }
+        println("=== KOIN DEBUG: Found ${features.size} featureRegistry.processors ===")
+        features.forEach { feature ->
+            println(" -> processor: ${feature::class.qualifiedName}, title: ${feature.title}")
+        }
+    }
 
     Scaffold(
+        modifier = modifier.fillMaxSize(),
         bottomBar = {
             if (features.isNotEmpty()) {
                 NavigationBar {
                     features.forEachIndexed { index, feature ->
                         NavigationBarItem(
-                            selected = selectedTab == index,
+                            selected = safeIndex == index,
                             onClick = { selectedTab = index },
-                            label = { Text(feature.title) },
-                            icon = {}
+                            label = {
+                                Text(
+                                    text = feature.title,
+                                    maxLines = 1
+                                )
+                            },
+                            icon = {
+                                Icon(
+                                    imageVector = Icons.Default.Widgets,
+                                    contentDescription = feature.title
+                                )
+                            }
                         )
                     }
                 }
             }
         }
-    ) { padding ->
-        Box(modifier = Modifier.padding(padding).fillMaxSize()) {
+    ) { innerPadding ->
+        Box(
+            modifier = Modifier
+                .padding(innerPadding)
+                .fillMaxSize()
+        ) {
             if (features.isEmpty()) {
-                Text("No features registered!", modifier = Modifier.padding(16.dp))
+                Text(
+                    text = "No features registered!",
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.padding(16.dp)
+                )
             } else {
-                // Dynamically render the selected loosely-coupled feature view
-                features[selectedTab].content()
+                features[safeIndex].content()
             }
         }
     }

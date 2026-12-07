@@ -3,6 +3,8 @@ plugins {
 }
 
 val jfxVersion: String = libs.versions.javafx.ver.get() // Gets "21.0.2" from TOML
+//val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
+//val jfxVersion = libs.findVersion("javafx").get().requiredVersion
 
 kotlin {
     // Modern way to configure Android in a Kotlin-first KMP project in AGP 9.1+
@@ -12,18 +14,21 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            implementation(project(":core"))
-            //implementation(project(":di"))
+            api(project(":core"))
+            implementation(project(":di"))
+            //implementation(libs.coroutines.core)
         }
 
         
         jvmMain.dependencies {
             implementation(libs.vosk.model.en)
             implementation(libs.vosk.core)
+            implementation(libs.org.json)
+
         }
 
         androidMain.dependencies {
-            implementation(libs.vosk.android)
+            //implementation(libs.vosk.android)
         }
 
         jvmTest.dependencies {

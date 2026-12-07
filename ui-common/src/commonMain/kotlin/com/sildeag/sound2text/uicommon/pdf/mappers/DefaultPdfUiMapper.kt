@@ -2,8 +2,7 @@ package com.sildeag.sound2text.uicommon.pdf.mappers
 
 import androidx.compose.ui.graphics.ImageBitmap
 import com.sildeag.sound2text.core.pdf.model.PdfPage
-//import com.sildeag.sound2text.featurepdf.models.UiPdfPage
-import com.sildeag.sound2text.uicommon.pdf.mappers.PdfUiMapper
+//import com.sildeag.wac2wav.featurepdf.models.UiPdfPage
 import com.sildeag.sound2text.uicommon.pdf.models.UiPdfPage
 
 class DefaultPdfUiMapper : PdfUiMapper<UiPdfPage> {

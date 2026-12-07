@@ -1,6 +1,6 @@
 package com.sildeag.sound2text.pdfandroid.di
 
-import com.sildeag.sound2text.core.pdf.extract.PdfTextExtractor
+import com.sildeag.sound2text.core.pdf.extract.PdfTextExtractor // Core interface
 import com.sildeag.sound2text.pdfandroid.pdf.extract.AndroidDefaultPdfExtractor
 import com.sildeag.sound2text.pdfandroid.pdf.extract.itext.ITextExtractor
 import com.sildeag.sound2text.pdfandroid.pdf.extract.pdfbox.PdfBoxTextExtractor

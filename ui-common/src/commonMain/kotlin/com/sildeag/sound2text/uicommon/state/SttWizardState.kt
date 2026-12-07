@@ -1,5 +1,6 @@
 package com.sildeag.sound2text.uicommon.state
 
+
 import com.sildeag.sound2text.core.stt.model.SttModelInfo
 
 data class SttWizardState(

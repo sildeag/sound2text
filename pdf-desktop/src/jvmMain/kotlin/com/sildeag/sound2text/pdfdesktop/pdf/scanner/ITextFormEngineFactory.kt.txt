@@ -1,6 +1,6 @@
-package sound2text.pdfdesktop.itext
+package com.sildeag.wac2wav.pdfdesktop.itext
 
-import sound2text.core.pdf.forms.PdfFormDescriptor
+import com.sildeag.wac2wav.core.pdf.forms.PdfFormDescriptor
 import pdf.PdfFormEngine
 import pdf.PdfFormEngineFactory
 

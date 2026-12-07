@@ -7,7 +7,7 @@ val jfxVersion: String = libs.versions.javafx.ver.get() // Gets "21.0.2" from TO
 
 kotlin {
  android {
-  namespace = "com.sildeag.wac2wav.feature.stt"
+  namespace = "com.sildeag.sound2text.feature.stt"
  }
 
  sourceSets {

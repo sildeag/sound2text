@@ -4,8 +4,8 @@ import com.sildeag.sound2text.core.pdf.model.PdfPage
 import com.sildeag.sound2text.uicommon.pdf.models.UiPdfDocument
 import com.sildeag.sound2text.uicommon.pdf.models.UiPdfPage
 
-//import com.sildeag.sound2text.featurepdf.models.UiPdfDocument
-//import com.sildeag.sound2text.featurepdf.models.UiPdfPage
+//import com.sildeag.wac2wav.featurepdf.models.UiPdfDocument
+//import com.sildeag.wac2wav.featurepdf.models.UiPdfPage
 
 interface PdfLoader {
     suspend fun load(path: String): UiPdfDocument

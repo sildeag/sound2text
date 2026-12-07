@@ -7,19 +7,23 @@ class UnifiedSttEngine(
     private val onFinal: (String) -> Unit,
     private val onError: (String) -> Unit
 ) : BaseSttEngine() {
+    private val sessionTextAccumulator = StringBuilder()
     override suspend fun start() {
         try {
+            sessionTextAccumulator.clear()
             backend.start()
         } catch (e: Exception) {
             onError("Unified start error: ${e.message}")
         }
     }
-    // Now cleanly overrides the Unit-returning parent method
     override suspend fun processAudio(chunk: ByteArray) {
         try {
             val result = backend.process(chunk)
             if (result.isFinal) {
-                onFinal(result.text)
+                if (result.text.isNotEmpty()) {
+                    sessionTextAccumulator.append(result.text).append(" ")
+                    onFinal(result.text)
+                }
             } else {
                 onPartial(result.text)
             }
@@ -27,15 +31,27 @@ class UnifiedSttEngine(
             onError("Unified audio error: ${e.message}")
         }
     }
-    override suspend fun finish() {
+    override suspend fun finish(): String {
         try {
             val textResult = backend.finish()
-            onFinal(textResult)
+            if (textResult.isNotEmpty()) {
+                sessionTextAccumulator.append(textResult)
+                onFinal(textResult)
+            }
         } catch (e: Exception) {
             onError("Unified finish error: ${e.message}")
         }
+        return sessionTextAccumulator.toString().trim()
     }
+
     override suspend fun stop() {
-        backend.stop()
+        try {
+            backend.stop()
+        } catch (e: Exception) {
+            onError("Unified stop error: ${e.message}")
+        }
+    }
+    fun getCompleteSessionTranscript(): String {
+        return sessionTextAccumulator.toString().trim()
     }
 }

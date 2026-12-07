@@ -19,15 +19,15 @@ class DesktopPdfRenderer : PdfRenderer {
     }
 }
 /*
-package com.sildeag.sound2text.pdfdesktop.pdf.render
+package com.sildeag.wac2wav.pdfdesktop.pdf.render
 
 import android.graphics.Bitmap
 import android.graphics.pdf.PdfRenderer
 import androidx.compose.ui.graphics.asImageBitmap
-import com.sildeag.sound2text.core.pdf.render.PdfRenderer as CoreRenderer
+import com.sildeag.wac2wav.core.pdf.render.PdfRenderer as CoreRenderer
 import java.io.File
 import android.os.ParcelFileDescriptor
-import com.sildeag.sound2text.core.pdf.render.RenderedPage
+import com.sildeag.wac2wav.core.pdf.render.RenderedPage
 
 class AndroidPdfRenderer(private val bytes: ByteArray) : CoreRenderer {
     override suspend fun render(pageIndex: Int): RenderedPage {

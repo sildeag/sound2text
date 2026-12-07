@@ -6,27 +6,22 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(project(":core"))
-            //implementation(project(":core"))
-            //implementation(project(":ui-common"))
-            //implementation(project(":di"))
+            implementation(project(":ui-common"))
+            //// implementation(project(":di"))
         }
+
         commonTest.dependencies {
             implementation(project(":core"))
-
-            //implementation(project(":di"))
-
         }
+
+        // Leave androidMain strictly for KMP-compatible libraries
         androidMain.dependencies {
             implementation(libs.androidx.compose.ui.graphics)
             implementation(libs.coroutines.android)
-            //implementation(libs.vosk.android)
-            //implementation(libs.coroutines.android)
-            // Correct way to use a BOM in a KMP source set:
-            //implementation(project.dependencies.platform(libs.compose.bom))
-            //implementation(libs.compose.ui)
         }
     }
 }
+
 // Use the explicit compilation target configuration for heavy, native Android AAR dependencies
 dependencies {
     "androidCompilationImplementation"(libs.pdfbox.android)
@@ -38,4 +33,3 @@ dependencies {
     // Or if referencing the individual core Koin Android library:
     // "androidCompilationImplementation"(libs.koin.android)
 }
-

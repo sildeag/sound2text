@@ -4,8 +4,6 @@ import com.sildeag.sound2text.core.pdf.extract.PdfTextExtractor
 import com.sildeag.sound2text.pdfandroid.pdf.extract.itext.ITextExtractor
 import com.sildeag.sound2text.pdfandroid.pdf.extract.pdfbox.PdfBoxTextExtractor
 import java.io.File
-import java.io.FileNotFoundException
-
 /**
  * Android Default Extractor wrapper implementing a primary ->
 fallback resilience chain.
@@ -43,7 +41,7 @@ class AndroidDefaultPdfExtractor(
     }
     private fun isRecoverable(e: Exception): Boolean {
         return when (e) {
-            is FileNotFoundException,
+            is java.io.FileNotFoundException,
             is SecurityException -> false
             else -> true
         }

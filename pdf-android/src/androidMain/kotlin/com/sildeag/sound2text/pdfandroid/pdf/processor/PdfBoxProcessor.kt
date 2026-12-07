@@ -33,12 +33,12 @@ import android.graphics.Bitmap
 import android.graphics.pdf.PdfRenderer
 import android.os.ParcelFileDescriptor
 import androidx.compose.ui.graphics.asImageBitmap
-import com.sildeag.sound2text.core.pdf.model.PdfPage
-import com.sildeag.sound2text.pdfandroid.AndroidLoadedUiPdf
-import com.sildeag.sound2text.pdfandroid.pdf.render.AndroidPdfRenderer
-import com.sildeag.sound2text.uicommon.pdf.models.UiPdfPage // Now imported from :ui-common
-import com.sildeag.sound2text.uicommon.pdf.mappers.mapToUi  // Now imported from :ui-common
-import com.sildeag.sound2text.uicommon.pdf.processor.UiPdfProcessor
+import com.sildeag.wac2wav.core.pdf.model.PdfPage
+import com.sildeag.wac2wav.pdfandroid.AndroidLoadedUiPdf
+import com.sildeag.wac2wav.pdfandroid.pdf.render.AndroidPdfRenderer
+import com.sildeag.wac2wav.uicommon.pdf.models.UiPdfPage // Now imported from :ui-common
+import com.sildeag.wac2wav.uicommon.pdf.mappers.mapToUi  // Now imported from :ui-common
+import com.sildeag.wac2wav.uicommon.pdf.processor.UiPdfProcessor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -93,13 +93,13 @@ class PdfBoxProcessor (
 
  */
 /*
-package com.sildeag.sound2text.pdfandroid
+package com.sildeag.wac2wav.pdfandroid
 
 import com.itextpdf.kernel.pdf.PdfDocument
 import com.itextpdf.kernel.pdf.PdfReader
-import com.sildeag.sound2text.core.pdf.model.PdfMetadata
-import com.sildeag.sound2text.uicommon.pdf.models.UiPdfPage
-import com.sildeag.sound2text.uicommon.pdf.processor.UiPdfProcessor
+import com.sildeag.wac2wav.core.pdf.model.PdfMetadata
+import com.sildeag.wac2wav.uicommon.pdf.models.UiPdfPage
+import com.sildeag.wac2wav.uicommon.pdf.processor.UiPdfProcessor
 import java.io.ByteArrayInputStream
 
 class AndroidUiPdfProcessor(
@@ -135,14 +135,14 @@ class AndroidUiPdfProcessor(
 
  */
 /*
-package com.sildeag.sound2text.pdfandroid.pdfbox
+package com.sildeag.wac2wav.pdfandroid.pdfbox
 
 import android.graphics.Bitmap
 import android.graphics.pdf.PdfRenderer
 import android.os.ParcelFileDescriptor
 import androidx.compose.ui.graphics.asImageBitmap
-import com.sildeag.sound2text.core.pdf.processor.PdfProcessor
-import com.sildeag.sound2text.uicommon.pdf.models.UiPdfPage
+import com.sildeag.wac2wav.core.pdf.processor.PdfProcessor
+import com.sildeag.wac2wav.uicommon.pdf.models.UiPdfPage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File

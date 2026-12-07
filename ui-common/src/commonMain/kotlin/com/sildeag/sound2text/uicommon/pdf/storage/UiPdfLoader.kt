@@ -8,10 +8,10 @@ import com.sildeag.sound2text.uicommon.pdf.mappers.PdfUiMapper
 import com.sildeag.sound2text.uicommon.pdf.models.UiPdfDocument
 import com.sildeag.sound2text.uicommon.pdf.models.UiPdfPage
 
-//import com.sildeag.sound2text.featurepdf.mappers.DefaultPdfUiMapper
-//import com.sildeag.sound2text.featurepdf.mappers.PdfUiMapper
-//import com.sildeag.sound2text.featurepdf.models.UiPdfDocument
-//import com.sildeag.sound2text.featurepdf.models.UiPdfPage
+//import com.sildeag.wac2wav.featurepdf.mappers.DefaultPdfUiMapper
+//import com.sildeag.wac2wav.featurepdf.mappers.PdfUiMapper
+//import com.sildeag.wac2wav.featurepdf.models.UiPdfDocument
+//import com.sildeag.wac2wav.featurepdf.models.UiPdfPage
 
 class UiPdfLoader(
     private val resourceLoader: PdfResourceLoader,
@@ -51,13 +51,13 @@ class UiPdfLoader(
     }
 }
 /*
-import com.sildeag.sound2text.core.pdf.io.PdfResourceLoader
-import com.sildeag.sound2text.core.pdf.processor.PdfProcessor
-import com.sildeag.sound2text.core.pdf.render.PdfRenderer
-import com.sildeag.sound2text.featurepdf.mappers.DefaultPdfUiMapper
-import com.sildeag.sound2text.featurepdf.mappers.PdfUiMapper
-import com.sildeag.sound2text.featurepdf.models.UiPdfPage
-import com.sildeag.sound2text.featurepdf.models.UiPdfDocument
+import com.sildeag.wac2wav.core.pdf.io.PdfResourceLoader
+import com.sildeag.wac2wav.core.pdf.processor.PdfProcessor
+import com.sildeag.wac2wav.core.pdf.render.PdfRenderer
+import com.sildeag.wac2wav.featurepdf.mappers.DefaultPdfUiMapper
+import com.sildeag.wac2wav.featurepdf.mappers.PdfUiMapper
+import com.sildeag.wac2wav.featurepdf.models.UiPdfPage
+import com.sildeag.wac2wav.featurepdf.models.UiPdfDocument
 
 class UiPdfLoader(
     private val resourceLoader: PdfResourceLoader,

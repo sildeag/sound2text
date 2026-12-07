@@ -1,7 +1,7 @@
-package sound2text.pdfdesktop.itext
+package com.sildeag.wac2wav.pdfdesktop.itext
 
-import sound2text.core.pdf.forms.PdfFormDescriptor
-import sound2text.core.pdf.forms.PdfFormDiscovery
+import com.sildeag.wac2wav.core.pdf.forms.PdfFormDescriptor
+import com.sildeag.wac2wav.core.pdf.forms.PdfFormDiscovery
 
 class createPdfFormDiscovery(): PdfFormDiscovery {
     override suspend fun discoverForms(basePath: String): List<PdfFormDescriptor> {

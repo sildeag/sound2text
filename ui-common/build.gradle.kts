@@ -12,7 +12,7 @@ kotlin {
             implementation(project(":di"))
             implementation(project(":core"))
         }
-
+        
         jvmMain.dependencies {
             //implementation(compose.desktop.currentOs)
         }

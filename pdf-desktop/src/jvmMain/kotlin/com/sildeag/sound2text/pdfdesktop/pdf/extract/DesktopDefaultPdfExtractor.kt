@@ -4,8 +4,6 @@ import com.sildeag.sound2text.pdfdesktop.pdf.extract.itext.ITextExtractor
 import com.sildeag.sound2text.core.pdf.extract.PdfTextExtractor
 import com.sildeag.sound2text.pdfdesktop.pdf.extract.pdfbox.PdfBoxTextExtractor
 import java.io.File
-import java.io.FileNotFoundException
-
 /**
  * Desktop Default Extractor wrapper implementing a primary ->
 fallback resilience chain.
@@ -44,7 +42,7 @@ class DesktopDefaultPdfExtractor(
     private fun isRecoverable(e: Exception): Boolean {
         // Fast-fail non-recoverable IO issues so we don't waste time retrying
         return when (e) {
-            is FileNotFoundException,
+            is java.io.FileNotFoundException,
             is SecurityException -> false
             else -> true
         }

@@ -1,55 +1,36 @@
 package com.sildeag.sound2text.sttandroid.stt.vosk
 
-import com.sildeag.sound2text.core.stt.engine.*
-import com.sildeag.sound2text.core.stt.model.SttResult
+import com.sildeag.sound2text.core.stt.engine.BaseSttEngine
+import com.sildeag.sound2text.core.stt.engine.UnifiedBackend
+import com.sildeag.sound2text.core.stt.model.UnifiedBackendResult
 
 class VoskBackend(
-    private val engine: VoskSttEngine
+    private val engine: BaseSttEngine
 ) : UnifiedBackend {
+
+    // Holds the latest state received from the engine's internal/callback flow
+    private var latestResult: UnifiedBackendResult = UnifiedBackendResult("", isFinal = false)
 
     override suspend fun start() {
         engine.start()
     }
 
-    override suspend fun process(
-        chunk: ByteArray
-    ): UnifiedBackendResult {
+    override suspend fun process(chunk: ByteArray): UnifiedBackendResult {
+        // engine.processAudio returns Unit as defined in your architecture
+        engine.processAudio(chunk)
 
-        return when (
-            val result = engine.processAudio(chunk)
-        ) {
-            is SttResult.Final ->
-                UnifiedBackendResult(
-                    result.text,
-                    true
-                )
-
-            is SttResult.Partial ->
-                UnifiedBackendResult(
-                    result.text,
-                    false
-                )
-
-            is SttResult.Error ->
-                UnifiedBackendResult(
-                    result.message,
-                    true
-                )
-        }
+        // Return the current state accumulated from the engine
+        return latestResult
     }
-    override suspend fun finish(): SttResult {
-        val result = engine.finish()
 
-        if (result is SttResult.Final) {
-            // optional processing
-        }
-
-        return result
+    override suspend fun finish(): String {
+        engine.finish()
+        val text = latestResult.text
+        latestResult = UnifiedBackendResult("", isFinal = false) // Reset state
+        return text
     }
 
     override suspend fun stop() {
         engine.stop()
     }
-
-
 }

@@ -6,7 +6,7 @@ import com.sildeag.sound2text.core.resource.SttResourceLoader
 import com.sildeag.sound2text.core.stt.audio.AudioFileStreamer
 import com.sildeag.sound2text.core.stt.engine.SttEngine
 import com.sildeag.sound2text.core.stt.model.SttResult
-import com.sildeag.sound2text.core.stt.streaming.AudioRecorder
+import com.sildeag.sound2text.core.stt.audio.AudioRecorder
 import com.sildeag.sound2text.core.stt.streaming.SttStreamingController
 import com.sildeag.sound2text.featurestt.state.SttFeatureState
 import kotlinx.coroutines.CancellationException

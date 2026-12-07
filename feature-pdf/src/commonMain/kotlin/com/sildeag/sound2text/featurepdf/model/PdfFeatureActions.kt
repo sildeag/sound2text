@@ -1,4 +1,4 @@
-package com.sildeag.sound2text.featurepdf
+package com.sildeag.sound2text.featurepdf.model
 
 sealed interface PdfFeatureActions {
     data class LoadUiPdf(val bytes: ByteArray) : PdfFeatureActions

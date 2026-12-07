@@ -1,6 +1,6 @@
-package com.sildeag.sound2text.featurestt.audio
+package com.sildeag.wac2wav.featurestt.audio
 
-import com.sildeag.sound2text.core.stt.streaming.SttStreamingController
+import com.sildeag.wac2wav.core.stt.streaming.SttStreamingController
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

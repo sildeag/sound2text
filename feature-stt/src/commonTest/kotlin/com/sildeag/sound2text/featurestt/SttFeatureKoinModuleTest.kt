@@ -18,6 +18,7 @@ import org.koin.core.context.stopKoin
 import org.koin.core.module.dsl.factoryOf
 import org.koin.dsl.module
 import org.koin.test.KoinTest
+import org.koin.test.get
 import java.io.InputStream
 import java.net.URL
 import kotlin.test.assertNotNull

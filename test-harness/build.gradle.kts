@@ -1,11 +1,11 @@
 plugins {
-    //id("internal.kmp.compose.library")
+    id("internal.kmp.compose.library")
     id("internal.kmp.test")
 }
 
 kotlin {
     android {
-        namespace = "com.sildeag.sound2text.test.harness"
+        namespace = "com.sildeag.sound2text.testharness"
     }
 
     sourceSets {

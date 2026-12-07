@@ -1,8 +1,7 @@
-package com.sildeag.sound2text.featurepdf
+package com.sildeag.sound2text.featurepdf.model
 
 import com.sildeag.sound2text.core.pdf.model.PdfDocument
 import com.sildeag.sound2text.core.pdf.model.PdfPage
-//import com.sildeag.sound2text.featurepdf.models.UiPdfPage
 import com.sildeag.sound2text.uicommon.pdf.models.UiPdfPage
 
 data class PdfFeatureState(

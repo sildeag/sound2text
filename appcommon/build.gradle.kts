@@ -1,11 +1,8 @@
-import org.gradle.api.artifacts.VersionCatalogsExtension
-
 plugins {
     id("internal.kmp.compose.library")
 }
 
-val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
-val composeMppVer = libs.findVersion("compose-mpp-ver").get().requiredVersion
+val composeMppVer = libs.versions.compose.mpp.ver.get()
 
 // Collect feature projects to avoid duplicating the loop across source sets
 val featureProjects = rootProject.subprojects.filter { it.name.startsWith("feature") }
@@ -17,12 +14,14 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            implementation(libs.findLibrary("androidx-navigationevent").get())
+            implementation(libs.androidx.navigationevent)
             implementation(project(":ui-common"))
             implementation(project(":di"))
         }
         jvmMain.dependencies {
             implementation(project(":pdf-desktop"))
+            implementation(project(":stt-desktop"))
+            //implementation(libs.coroutines.swing)
             implementation("org.jetbrains.compose.desktop:desktop:$composeMppVer")
             runtimeOnly("org.jetbrains.compose.desktop:desktop-jvm-windows-x64:$composeMppVer")
             rootProject.subprojects
@@ -31,18 +30,14 @@ kotlin {
                     logger.lifecycle("Adding JVM runtime dependency: ${featureProj.path}")
                     runtimeOnly(project(featureProj.path))
                 }
+        }
 
-            //featureProjects.forEach { featureProj ->
-            //    logger.lifecycle("Adding JVM runtime dependency: ${featureProj.path}")
-            //    runtimeOnly(project(featureProj.path))
-            //}
-
-            androidMain.dependencies {
-                implementation(project(":pdf-android"))
-                featureProjects.forEach { featureProj ->
-                    logger.lifecycle("Adding Android dependency: ${featureProj.path}")
-                    implementation(project(featureProj.path))
-                }
+        androidMain.dependencies {
+            implementation(project(":pdf-android"))
+            implementation(libs.coroutines.android)
+            featureProjects.forEach { featureProj ->
+                logger.lifecycle("Adding Android dependency: ${featureProj.path}")
+                implementation(project(featureProj.path))
             }
         }
 

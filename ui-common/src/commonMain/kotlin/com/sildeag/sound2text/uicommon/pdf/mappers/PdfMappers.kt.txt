@@ -1,8 +1,8 @@
-package com.sildeag.wac2wav.featurepdf.mappers
+package com.sildeag.sound2text.featurepdf.mappers
 
-import com.sildeag.wac2wav.core.pdf.model.PdfPage
+import com.sildeag.sound2text.core.pdf.model.PdfPage
 import androidx.compose.ui.graphics.ImageBitmap
-import com.sildeag.wac2wav.featurepdf.models.UiPdfPage
+import com.sildeag.sound2text.featurepdf.models.UiPdfPage
 
 fun PdfPage.toUi(
     bitmap: ImageBitmap,

@@ -4,8 +4,8 @@ import com.sildeag.sound2text.core.dispatchers.DispatcherProvider
 import com.sildeag.sound2text.core.logging.Logger
 import com.sildeag.sound2text.core.pdf.extract.PdfTextExtractor
 import com.sildeag.sound2text.core.pdf.render.PdfRenderer
-import com.sildeag.sound2text.featurepdf.PdfFeatureActions
-import com.sildeag.sound2text.featurepdf.PdfFeatureState
+import com.sildeag.sound2text.featurepdf.model.PdfFeatureActions
+import com.sildeag.sound2text.featurepdf.model.PdfFeatureState
 import com.sildeag.sound2text.uicommon.pdf.processor.UiPdfProcessor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob

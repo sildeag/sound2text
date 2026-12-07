@@ -1,8 +1,5 @@
 package com.sildeag.sound2text.featurepdf.model
 
-//import com.sildeag.sound2text.featurepdf.models.UiPdfDocument
-//import com.sildeag.sound2text.featurepdf.models.UiPdfPage
-//import com.sildeag.sound2text.featurepdf.models.UiPdfDocument
 import com.sildeag.sound2text.uicommon.pdf.models.UiPdfDocument
 import com.sildeag.sound2text.uicommon.pdf.models.UiPdfPage
 

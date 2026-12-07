@@ -7,7 +7,7 @@ val jfxVersion: String = libs.versions.javafx.ver.get() // Gets "21.0.2" from TO
 
 kotlin {
  android {
-  namespace = "com.sildeag.sound2text.feature.stt"
+  namespace = "com.sildeag.wac2wav.feature.stt"
  }
 
  sourceSets {
@@ -21,7 +21,8 @@ kotlin {
    implementation(libs.bundles.testJvm)
   }
 
-  androidMain {
+  androidMain.dependencies {
+   // implementation(libs.findLibrary("coroutines-android").get())
   }
   jvmMain {
   }

@@ -1,5 +1,7 @@
 package com.sildeag.sound2text.featurestt.state
 
+
+
 import com.sildeag.sound2text.featurestt.viewmodel.SttFeatureViewModel
 
 data class SttFeatureState(
@@ -47,7 +49,7 @@ sealed interface SttFeatureActions {
     data object ClearError : SttFeatureActions
 }
 /*
-import com.sildeag.sound2text.featurestt.viewmodel.SttFeatureViewModel
+import com.sildeag.wac2wav.featurestt.viewmodel.SttFeatureViewModel
 
 data class SttFeatureState(
     val finalTranscript: String = "",

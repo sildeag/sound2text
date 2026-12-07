@@ -7,7 +7,7 @@
 
 # --- Core Toolchains (Upgraded to Modern Stack) ---
 kotlin-ver = "2.4.21"  # was 2.4.0
-agp = "9.6.0-alpha07"
+agp = "9.6.0-alpha08"
 jvm = "21"
 
 android-compileSdk = "37"
@@ -193,6 +193,7 @@ koin-test-junit5     = { module = "io.insert-koin:koin-test-junit5", version.ref
 # --- Coroutines ---
 coroutines-core    = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines-ver" }
 coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines-ver" }
+coroutines-swing   = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "coroutines-ver" }
 coroutines-test    = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines-ver" }
 
 # --- Testing ---

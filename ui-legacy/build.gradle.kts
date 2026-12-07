@@ -15,7 +15,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(project(":core"))
-            implementation(project(":feature-recording"))
+            //implementation(project(":feature-recording"))
             implementation(project(":ui-common"))
             implementation(project(":platform"))
             implementation(project(":pdf-desktop"))

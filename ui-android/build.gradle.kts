@@ -4,25 +4,31 @@ plugins {
 
 android {
     namespace = "com.sildeag.sound2text"
-    
+
     defaultConfig {
         applicationId = "com.sildeag.sound2text"
         ndk {
-            // Keep the APK small by only including common architectures
             abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
         }
     }
 }
 
 dependencies {
-    //implementation(project(":core"))
+    implementation(platform(libs.compose.bom))
+    implementation(libs.compose.ui)
+    implementation(libs.compose.material3)
+    implementation(libs.koin.android)
+    implementation(libs.activity.compose)
+    implementation(libs.core.ktx)
+
+    implementation(project(":core"))
+    implementation(project(":di"))
+    implementation(project(":appcommon"))
     implementation(project(":ui-common"))
-    implementation(project(":platform"))
-    implementation(project(":feature-recording"))
-    //implementation(project(":pdf-android"))
-    //implementation(project(":stt-android"))
+    implementation(project(":appcommon"))
+    implementation(project(":pdf-android"))
     implementation(libs.kotlinx.serialization.json)
-    
+
     // Lifecycle
     implementation(libs.lifecycle.runtime.ktx)
     implementation(libs.lifecycle.viewmodel.ktx)

@@ -2,7 +2,7 @@ package com.sildeag.sound2text.featurestt.viewmodel
 
 import com.sildeag.sound2text.core.dispatchers.DispatcherProvider
 import com.sildeag.sound2text.core.logging.Logger
-import com.sildeag.sound2text.core.resource.ResourceLoader
+import com.sildeag.sound2text.core.resource.SttResourceLoader
 import com.sildeag.sound2text.core.stt.audio.AudioFileStreamer
 import com.sildeag.sound2text.core.stt.engine.SttEngine
 import com.sildeag.sound2text.core.stt.model.SttResult
@@ -27,7 +27,7 @@ class SttFeatureViewModel(
     private val fileStreamer: AudioFileStreamer,
     private val dispatchers: DispatcherProvider,
     private val logger: Logger,
-    private val resources: ResourceLoader
+    private val resources: SttResourceLoader
 ) {
     private val scope = CoroutineScope(SupervisorJob() + dispatchers.main)
     private val _state = MutableStateFlow(SttFeatureState())
@@ -355,15 +355,15 @@ class SttFeatureViewModel(
 
 
 /*
-import com.sildeag.sound2text.core.dispatchers.DispatcherProvider
-import com.sildeag.sound2text.core.logging.Logger
-import com.sildeag.sound2text.core.resource.ResourceLoader
-import com.sildeag.sound2text.core.stt.engine.SttEngine
-import com.sildeag.sound2text.core.stt.model.SttResult
-import com.sildeag.sound2text.core.stt.streaming.SttStreamingController
-import com.sildeag.sound2text.featurestt.state.SttFeatureActions
-import com.sildeag.sound2text.featurestt.state.SttFeatureState
-import com.sildeag.sound2text.sttdesktop.audio.DesktopAudioRecorder
+import com.sildeag.wac2wav.core.dispatchers.DispatcherProvider
+import com.sildeag.wac2wav.core.logging.Logger
+import com.sildeag.wac2wav.core.resource.ResourceLoader
+import com.sildeag.wac2wav.core.stt.engine.SttEngine
+import com.sildeag.wac2wav.core.stt.model.SttResult
+import com.sildeag.wac2wav.core.stt.streaming.SttStreamingController
+import com.sildeag.wac2wav.featurestt.state.SttFeatureActions
+import com.sildeag.wac2wav.featurestt.state.SttFeatureState
+import com.sildeag.wac2wav.sttdesktop.audio.DesktopAudioRecorder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob

@@ -1,6 +1,6 @@
-package com.sildeag.sound2text.featurestt.audio
+package com.sildeag.wac2wav.featurestt.audio
 
-import com.sildeag.sound2text.core.audio.RecordingSource
+import com.sildeag.wac2wav.core.audio.RecordingSource
 import javax.sound.sampled.*
 
 class DesktopRecordingSource(

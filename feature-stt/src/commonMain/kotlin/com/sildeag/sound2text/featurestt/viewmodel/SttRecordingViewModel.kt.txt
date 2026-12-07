@@ -1,19 +1,19 @@
-package com.sildeag.wac2wav.featurestt.viewmodel
+package com.sildeag.sound2text.featurestt.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.sildeag.wac2wav.core.audio.RecordingSource
-import com.sildeag.wac2wav.core.audio.toAmplitude
-import com.sildeag.wac2wav.core.stt.engine.SttEngine
-import com.sildeag.wac2wav.core.stt.model.SttResult
-import com.sildeag.wac2wav.core.stt.streaming.SttStreamingController
-import com.sildeag.wac2wav.featurestt.state.SttUiLifecycle
-import com.sildeag.wac2wav.featurestt.state.SttUiState
-import com.sildeag.wac2wav.featurestt.storage.TranscriptStorage
-//import com.sildeag.wac2wav.featurerecording.recording.RecordingState.*
-//import com.sildeag.wac2wav.featurerecording.storage.TranscriptStorage
-//import com.sildeag.wac2wav.featurerecording.stt.SttUiLifecycle
-//import com.sildeag.wac2wav.featurerecording.stt.SttUiState
+import com.sildeag.sound2text.core.audio.RecordingSource
+import com.sildeag.sound2text.core.audio.toAmplitude
+import com.sildeag.sound2text.core.stt.engine.SttEngine
+import com.sildeag.sound2text.core.stt.model.SttResult
+import com.sildeag.sound2text.core.stt.streaming.SttStreamingController
+import com.sildeag.sound2text.featurestt.state.SttUiLifecycle
+import com.sildeag.sound2text.featurestt.state.SttUiState
+import com.sildeag.sound2text.featurestt.storage.TranscriptStorage
+//import com.sildeag.sound2text.featurerecording.recording.RecordingState.*
+//import com.sildeag.sound2text.featurerecording.storage.TranscriptStorage
+//import com.sildeag.sound2text.featurerecording.stt.SttUiLifecycle
+//import com.sildeag.sound2text.featurerecording.stt.SttUiState
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
